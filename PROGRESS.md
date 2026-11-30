@@ -12,6 +12,9 @@
   D4_hieu_chuan.csv, D4_tom_tat.txt, models/ (tfidf_word/char, softmax.npz, naive_bayes, svm, calibrators, threshold.json);
   docs/ma_tran_chi_phi.md. Chọn: softmax λ = 1e-4 (hội tụ cả 5 fold), NB α = 1, SVM C = 0,03;
   hiệu chuẩn: softmax temperature, NB none, SVM temperature — Kiên
+- [2026-11-30] mask.py (viết lại, chỉ quy tắc, 9 thẻ [NUMBER] [MONEY] [TIME] [DATE] [OTP] [CODE] [POINT] [NAME] [EMAIL],
+  CLI --prefix, ghi messages_masked_v2.csv) + test_mask.py (58 test); main.py dự đoán nhãn một tin từ dòng lệnh
+  (mask → preprocess → TF-IDF → 3 mô hình → hiệu chuẩn → quy tắc chi phí + cảnh báo FPR 1%) + test_main.py — Kiên
 
 
 
