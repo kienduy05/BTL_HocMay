@@ -268,7 +268,7 @@ Chạy `notebooks/C1` → `C5`. Các notebook độc lập, chạy cái nào tr�
 
 | # | Chạy | Đầu vào → Đầu ra |
 |---|---|---|
-| 1 | Người thu thập gửi file lô cho Kiên; Kiên chạy `python src/mask.py <file> --collector <tên>` | file raw → thêm dòng vào `data/masked/messages_masked.csv` (`reviewed = 0`); Kiên đưa bản mới lên Drive |
+| 1 | Người thu thập gửi file lô cho Kiên; Kiên chạy `python src/mask.py <file> --prefix <COM/SYN/NEW>` | file raw → thêm dòng vào `data/masked/messages_masked_v2.csv` (`reviewed = 0`); Kiên đưa bản mới lên Drive |
 | 2 | Rà soát thủ công trên Drive (xoay vòng) | `messages_masked.csv` → `reviewed = 1`; sau đó Kiên xóa file raw của lô đó |
 | 3 | `notebooks/D1_thong_ke.ipynb` | `messages_masked.csv` → `results/D1_thong_ke.csv` |
 | 4 | `notebooks/D2_cohen_kappa.ipynb` (phần chọn mẫu) | `messages_masked.csv` → `data/labeled/crosscheck_ids.csv` |
