@@ -16,6 +16,9 @@
 >
 > # 4. Kiểm tra môi trường (phải in ra: 1+1=2)
 > python src/core.py
+>
+> # 5. Chạy ứng dụng: nhập tin nhắn, dự đoán lừa đảo / rác / hợp lệ (xem mục 8, Bước 3)
+> python main.py
 > ```
 
 ## 1. Thành viên
@@ -49,6 +52,7 @@ de-tai-2/
 │                        # bảng chỉ mục việc → mục README cần đọc                                    (Kiên)
 ├── requirements.txt     # thư viện + phiên bản, cả nhóm cài giống nhau (có pyvi hoặc underthesea)  (Kiên)
 ├── .gitignore           # bỏ qua .venv/, data/raw/, consent/  (Kiên)
+├── main.py              # ỨNG DỤNG: nhập tin nhắn → dự đoán nhãn bằng models/ (mục 8, Bước 3)      (Kiên)
 │
 ├── src/
 │   ├── core.py                 # [A2] hằng số LABELS, sigmoid ổn định, log-sum-exp (dùng chung cho mọi file)  (Kiên)
@@ -278,6 +282,35 @@ Chạy `notebooks/C1` → `C5`. Các notebook độc lập, chạy cái nào tr�
 | 8 | `python src/split.py` | `clean.csv` → `train.csv`, `val_a.csv`, `val_b.csv`, `test.csv` |
 | 9 | `notebooks/D4_huan_luyen.ipynb` | `train.csv`, `val_a.csv`, `val_b.csv` → toàn bộ file trong `models/` + `results/D4_cv.csv` |
 | 10 | `notebooks/D5_danh_gia.ipynb` | `models/` + `val_b.csv` + `test.csv` → các file `results/D5_*` (kèm mean ± std, KTC 95%) |
+
+### Bước 3 – Chạy ứng dụng (`main.py`)
+
+`main.py` dùng các mô hình đã huấn luyện trong `models/` để dự đoán nhãn cho một tin nhắn.
+Ứng dụng chạy trên dòng lệnh, không có giao diện. Pipeline giống D1 → D5:
+`mask.py` che SĐT, STK, tên, OTP… → `preprocess.py` → TF-IDF → softmax, Naive Bayes, SVM → bộ hiệu chuẩn
+→ nhãn theo quy tắc chi phí tối thiểu (`threshold.json`), kèm cảnh báo lừa đảo theo ngưỡng FPR 1%.
+
+```
+python main.py                          # nhập tin liên tục; Enter ở dòng trống để thoát
+python main.py "nội dung tin nhắn"      # dự đoán một tin rồi thoát
+python main.py --model svm "..."        # chỉ một mô hình: softmax | naive_bayes | svm | all (mặc định)
+```
+
+Ví dụ tin cả 3 mô hình đều đoán đúng (tin tự soạn):
+
+| Nhãn | Tin nhắn |
+|---|---|
+| Lừa đảo | `Viec nhe luong cao, lam tai nha 300-500k/ngay, chi can like video TikTok. Ket ban Zalo 0987654321 de nhan viec.` |
+| Lừa đảo | `Tai khoan Facebook cua ban se bi vo hieu hoa trong 24h vi vi pham ban quyen. Xac minh ngay tai meta-support-center.top` |
+| Rác | `Dang ky goi cuoc 5G chi 120.000d/thang, uu dai 4GB/ngay. Soan DK gui 191. Chi tiet LH 18001091.` |
+| Rác | `Pizza mua 1 tang 1 moi thu 3 hang tuan, dat ngay qua app de nhan them voucher 50k. Tu choi QC soan TC gui 9029.` |
+| Hợp lệ | `Ma OTP cua ban la 482913. Ma co hieu luc trong 5 phut. Tuyet doi khong cung cap ma nay cho bat ky ai.` |
+| Hợp lệ | `Viettel thong bao: cuoc thang 11 cua thue bao la 185.000d, han thanh toan 15/12/2026. Tran trong.` |
+
+Lưu ý:
+- Chạy trong **Terminal**. Nút "Run Code" của extension Code Runner in kết quả ra tab Output, mà tab này chỉ đọc nên không nhập tin được. Muốn dùng nút đó thì bật `code-runner.runInTerminal`.
+- Dùng python của `.venv` (đã kích hoạt, hoặc gọi `.venv\Scripts\python.exe main.py`).
+- Mô hình hay đoán nhầm tin nhắn cá nhân ngắn ("chiều nay họp nhóm nhé") thành lừa đảo. Lý do là dữ liệu huấn luyện có ít tin đời thường, và ma trận chi phí nghiêng về phía báo lừa đảo.
 
 ## 9. Quy tắc bắt buộc
 
